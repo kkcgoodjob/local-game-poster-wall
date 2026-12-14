@@ -714,7 +714,7 @@ def load_library():
     RAW["total"] = len(GAMES)
     RAW["installed"] = sum(1 for g in GAMES if g.get("installed"))
     CATEGORIES = sorted({c for g in GAMES for c in g.get("categories", [])})
-    LIB_MTIME = LIB.stat().st_mtime
+    LIB_MTIME = LIB.stat().st_mtime if LIB.is_file() else 0.0
     SCAN_MTIME = LOCAL_SCAN.stat().st_mtime if LOCAL_SCAN.is_file() else 0
     PLAY_MTIME = PLAY_HISTORY.stat().st_mtime if PLAY_HISTORY.is_file() else 0
     print(f"[library] {len(GAMES)} games / {RAW['installed']} installed / {len(CATEGORIES)} categories / {len(enrich)} enriched")
