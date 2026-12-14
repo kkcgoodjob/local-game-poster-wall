@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 本地私有数据：只公开示例数据
+/data/*
+!/data/.gitkeep
+!/data/examples/
+/data/examples/*
+!/data/examples/*.json
+
+# 用户上传封面与缓存
+/media/covers/*
+/media/heroes/*
+/media/uploads/*
+!/media/.gitkeep
+
+# 存档备份与运行日志
+/backups/
+/data/save-snapshots/
+*.log
+*.bak
+*.bak-*
+
+# 调试截图和临时浏览器目录
+/.edge_tmp/
+/.edge_tmp2/
+/preview*.png
+/design_audit*.png
+
+# 打包产物
+/build/
+/dist/
+/*.spec
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

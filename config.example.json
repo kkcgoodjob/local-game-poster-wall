@@ -1,0 +1,20 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "demoData": true,
+  "gameRoots": [
+    "D:\\Games",
+    "E:\\Games"
+  ],
+  "playniteLibraryDir": "%APPDATA%\\Playnite\\library",
+  "playniteFilesDir": "%APPDATA%\\Playnite\\library\\files",
+  "steamUserdataDir": "C:\\Program Files (x86)\\Steam\\userdata",
+  "steamRoots": [
+    "C:\\Program Files (x86)\\Steam",
+    "D:\\SteamLibrary"
+  ],
+  "steamId": "",
+  "scanIntervalSeconds": 600,
+  "saveBackupDir": "data\\save-snapshots",
+  "saveRecordsFile": "data\\save-records.json"
+}

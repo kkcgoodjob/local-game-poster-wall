@@ -1,0 +1,87 @@
+{
+  "generated": "2026-12-14 00:00:00",
+  "note": "全部为虚构示例，不包含真实用户路径、账号、封面或游玩记录。",
+  "categories": ["动作", "角色扮演", "策略", "独立"],
+  "games": [
+    {
+      "id": "demo-001",
+      "name": "星港回声",
+      "installed": true,
+      "playtime": 732,
+      "recent": "2026-12-13T21:30:00",
+      "added": "2026-12-01T10:00:00",
+      "source": "Demo",
+      "categories": ["动作", "独立"],
+      "releaseYear": "2026",
+      "developer": "Nocturne Demo Studio",
+      "publisher": "Example Publisher",
+      "description": "一款虚构的低空飞行与港口探索游戏，用于展示海报墙的宽幅焦点卡。",
+      "installDir": "C:/Games/Starport Echo",
+      "exe": "C:/Games/Starport Echo/StarportEcho.exe"
+    },
+    {
+      "id": "demo-002",
+      "name": "纸月之城",
+      "installed": true,
+      "playtime": 418,
+      "recent": "2026-12-12T23:10:00",
+      "source": "Demo",
+      "categories": ["角色扮演"],
+      "releaseYear": "2025",
+      "developer": "Paper Moon Works",
+      "description": "虚构角色扮演游戏，用于展示中文标题换行、收藏和详情面板。",
+      "installDir": "C:/Games/Paper Moon City",
+      "exe": "C:/Games/Paper Moon City/PMCity.exe"
+    },
+    {
+      "id": "demo-003",
+      "name": "轨道菜园",
+      "installed": true,
+      "playtime": 156,
+      "recent": "2026-12-11T18:02:00",
+      "source": "Demo",
+      "categories": ["策略", "独立"],
+      "releaseYear": "2024",
+      "developer": "Orbital Farm",
+      "description": "轻松的虚构经营策略游戏。",
+      "installDir": "C:/Games/Orbital Garden",
+      "exe": "C:/Games/Orbital Garden/OrbitalGarden.exe"
+    },
+    {
+      "id": "demo-004",
+      "name": "午夜棋社",
+      "installed": true,
+      "playtime": 87,
+      "recent": "2026-12-10T01:12:00",
+      "source": "Demo",
+      "categories": ["策略"],
+      "releaseYear": "2023",
+      "developer": "Midnight Board",
+      "description": "用于展示最近玩过列表中的短时长游戏。",
+      "installDir": "C:/Games/Midnight Chess",
+      "exe": "C:/Games/Midnight Chess/MidnightChess.exe"
+    },
+    {
+      "id": "demo-005",
+      "name": "未安装的远方",
+      "installed": false,
+      "playtime": 0,
+      "source": "Demo",
+      "categories": ["角色扮演"],
+      "releaseYear": "2027",
+      "developer": "Far Away Studio",
+      "description": "未安装条目示例，可在“全部”视图中查看。"
+    },
+    {
+      "id": "demo-006",
+      "name": "压缩包示例",
+      "installed": false,
+      "playtime": 0,
+      "archivePaths": ["C:/Downloads/Example Archive.rar"],
+      "source": "Archive",
+      "categories": ["独立"],
+      "releaseYear": "2022",
+      "description": "压缩包条目示例，用于提示先解压再启动。"
+    }
+  ]
+}

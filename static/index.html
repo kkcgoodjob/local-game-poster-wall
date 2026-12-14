@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NOCTURNE · 私人放映室</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="alternate icon" href="/media/nocturne-icon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient" id="ambientA"></div>
+<div class="ambient" id="ambientB"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="3.5" width="14" height="17" rx="2.6"/>
+        <path class="brand-play" d="M10.1 8.7v6.6l5.4-3.3z"/>
+      </svg>
+    </span>
+    <span class="brand-word">NOCTURNE<small>私人放映室</small></span>
+  </div>
+
+  <nav class="tabs" aria-label="浏览方式">
+    <button class="tab" data-view="all">全部<em id="nAll">612</em></button>
+    <button class="tab" data-view="installed">已安装<em id="nInstalled">137</em></button>
+    <button class="tab is-active" data-view="recent">最近<em id="nRecent">—</em></button>
+    <button class="tab" data-view="favorite">收藏<em id="nFavorite">—</em></button>
+  </nav>
+
+  <div class="top-actions">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="search" type="search" placeholder="搜索 612 部作品" autocomplete="off" spellcheck="false" aria-label="搜索游戏">
+      <kbd>/</kbd>
+    </label>
+    <button class="icon-btn" id="scanBtn" aria-label="重新扫描本地游戏（R）" title="重新扫描本地游戏（R）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+    </button>
+    <button class="icon-btn filter-btn" id="filterBtn" aria-label="筛选与排序" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+    </button>
+    <span class="clock" id="clock"></span>
+    <button class="icon-btn" id="fsBtn" aria-label="全屏">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="filter-panel" id="filterPanel" hidden aria-label="筛选面板">
+  <div class="filter-head">
+    <span class="kicker">FILTER / SORT</span>
+    <button class="icon-btn small" id="filterClose" aria-label="关闭筛选">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="filter-group">
+    <h3>分类</h3>
+    <div class="chips" id="catChips"></div>
+  </div>
+  <div class="filter-group">
+    <h3>来源</h3>
+    <div class="chips" id="srcChips"></div>
+  </div>
+  <div class="filter-group">
+    <h3>排序</h3>
+    <div class="chips" id="sortChips">
+      <button class="chip is-on" data-sort="recent">最近活动</button>
+      <button class="chip" data-sort="name">名称</button>
+      <button class="chip" data-sort="time">游玩时长</button>
+    </div>
+  </div>
+  <button class="clear-btn" id="clearFilters">清除全部筛选</button>
+</aside>
+
+<main class="shell">
+  <div class="shelf">
+    <div class="shelf-title">
+      <span class="kicker" id="shelfKicker">THE WALL / 01</span>
+      <h1 id="viewTitle">全部作品</h1>
+    </div>
+    <div class="shelf-meta">
+      <span id="resultCount">612 部</span>
+      <span class="rule" aria-hidden="true"></span>
+      <span id="sortLabel">按最近活动</span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="online"><i></i> LOCAL</span>
+    </div>
+  </div>
+
+  <section class="wall" id="wall" aria-label="游戏海报墙" aria-busy="true">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </section>
+  <div class="empty" id="empty" hidden>
+    <span class="kicker">NO MATCH</span>
+    <h2>没有找到这部片子</h2>
+    <p>换个关键词，或者清除筛选再试一次。</p>
+    <button class="text-btn" id="emptyClear">清除筛选</button>
+  </div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true" hidden>
+  <div class="modal-scrim" id="modalScrim"></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet-art" id="sheetArt"></div>
+    <div class="sheet-shade"></div>
+    <button class="sheet-close" id="modalClose" aria-label="关闭详情">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet-content">
+      <div class="sheet-kicker" id="detailKicker"></div>
+      <h2 class="sheet-title" id="detailTitle"></h2>
+      <p class="sheet-desc" id="detailDesc"></p>
+      <div class="sheet-facts" id="detailFacts"></div>
+      <div class="sheet-actions" id="detailActions"></div>
+      <div class="sheet-saves" id="detailSaves" hidden>
+        <div class="sheet-snap-head">
+          <span class="kicker">SAVE LOCATION</span>
+          <span id="saveScanState"></span>
+        </div>
+        <div class="save-list" id="saveList"></div>
+      </div>
+      <div class="sheet-snapshots" id="detailSnapshots" hidden>
+        <div class="sheet-snap-head">
+          <span class="kicker">SAVE ARCHIVE</span>
+          <span id="snapCount"></span>
+        </div>
+        <div class="snap-list" id="snapList"></div>
+      </div>
+      <div class="sheet-tags" id="detailTags"></div>
+    </div>
+    <figure class="sheet-poster" id="sheetPosterWrap">
+      <img id="detailPoster" alt="">
+      <figcaption id="detailPosterCap"></figcaption>
+    </figure>
+  </article>
+</div>
+
+<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">需要启用 JavaScript 才能打开海报墙。</div></noscript>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
