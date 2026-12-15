@@ -22,18 +22,26 @@ if (-not $Python) {
     if (Test-Path $candidate) { $Python = $candidate }
 }
 if (-not $Python) {
-    Write-Host '未找到 Python。请先安装 Python 3.10+，并勾选 Add Python to PATH。' -ForegroundColor Yellow
-    Read-Host '按回车退出'
+    Write-Host 'Python was not found. Install Python 3.10+ and enable Add to PATH.' -ForegroundColor Yellow
+    Read-Host 'Press Enter to exit'
     exit 1
 }
 
-$args = if ($Python -like '*pyw.exe') { @('-3', 'server.py') } else { @('server.py') }
-Start-Process -FilePath $Python -ArgumentList $args -WorkingDirectory $Root -WindowStyle Hidden
+$PyArgs = if ($Python -like '*pyw.exe') { @('-3', 'server.py') } else { @('server.py') }
+$LogDir = Join-Path $Root 'data\logs'
+New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+$Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$StdOut = Join-Path $LogDir "launch-$Stamp.out.log"
+$StdErr = Join-Path $LogDir "launch-$Stamp.err.log"
 
-for ($i = 0; $i -lt 20; $i++) {
+Start-Process -FilePath $Python -ArgumentList $PyArgs -WorkingDirectory $Root -WindowStyle Hidden `
+    -RedirectStandardOutput $StdOut -RedirectStandardError $StdErr
+
+for ($i = 0; $i -lt 120; $i++) {
     Start-Sleep -Milliseconds 500
     if (Test-Healthy) { exit 0 }
 }
 
-Write-Host '服务启动超时，请使用 python server.py 查看错误信息。' -ForegroundColor Yellow
+Write-Host 'Server startup timed out. Check data\logs or run: python server.py' -ForegroundColor Yellow
+if (Test-Path $StdErr) { Get-Content $StdErr -Tail 30 }
 exit 1
